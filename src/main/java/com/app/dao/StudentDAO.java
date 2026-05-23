@@ -14,11 +14,12 @@ public class StudentDAO {
 			System.out.println("Driver Found");
 			//con = DriverManager.getConnection("jdbc:mysql://localhost:3306/universitydb","root","root");
 			//System.out.println("Connection Established");
-			DriverManager.getConnection(
-				    "jdbc:mysql://localhost:3306/universitydb?useSSL=false&serverTimezone=UTC",
+			con = DriverManager.getConnection(
+				    "jdbc:mysql://localhost:3306/universitydb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true",
 				    "root",
 				    "root"
 				);
+			System.out.println("Connection Established");
 		}
 		catch(Exception e) {
 			e.printStackTrace();

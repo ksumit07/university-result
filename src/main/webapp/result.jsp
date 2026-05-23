@@ -43,5 +43,7 @@ else {
 <%
 	}
 %>
+<a href="student.html" class="btn btn-primary mt-3">Back to Student Login</a>
+<a href="index.html" class="btn btn-secondary mt-3">Back to Home</a>
 </body>
 </html>

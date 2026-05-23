@@ -1,5 +1,6 @@
 package com.app.controller;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -50,13 +51,12 @@ public class TeacherServlet extends HttpServlet {
 		Student s = new Student(prn,name,sub1,sub2,sub3,total,percentage);
 
 		int status = StudentDAO.insertResult(s);
-		if(status == 1) {
-			response.getWriter().write(
-			"<h2>Result Inserted Successfully</h2>");
-		}
-		else {
-			response.getWriter().write(
-			"<h2>Insertion Failed</h2>");
-		}
+
+		request.setAttribute("success", status == 1);
+		request.setAttribute("message",
+				status == 1 ? "Result Inserted Successfully" : "Insertion Failed");
+
+		RequestDispatcher rd = request.getRequestDispatcher("teacherResult.jsp");
+		rd.forward(request, response);
 	}
 }
